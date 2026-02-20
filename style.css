@@ -1,0 +1,473 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #1a1a24;
+  --border: #2a2a3a;
+  --accent-piano: #e8c96a;
+  --accent-guitar: #4ecdc4;
+  --accent-drums: #ff6b6b;
+  --text: #e8e8f0;
+  --text-dim: #6a6a8a;
+  --glow-piano: rgba(232, 201, 106, 0.4);
+  --glow-guitar: rgba(78, 205, 196, 0.4);
+  --glow-drums: rgba(255, 107, 107, 0.4);
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Grid background */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(78,205,196,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(78,205,196,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Header */
+header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 36px 20px 12px;
+}
+
+.title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.logo {
+  font-size: 2rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+.logo:last-child { animation-delay: 1.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  letter-spacing: 0.15em;
+  background: linear-gradient(135deg, #e8c96a, #4ecdc4, #ff6b6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
+/* Nav */
+.instrument-nav {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+}
+
+.nav-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: all 0.2s;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: var(--surface2);
+  color: var(--text);
+  border-color: var(--accent-guitar);
+}
+
+.nav-btn[data-instrument="piano"].active { border-color: var(--accent-piano); color: var(--accent-piano); }
+.nav-btn[data-instrument="guitar"].active { border-color: var(--accent-guitar); color: var(--accent-guitar); }
+.nav-btn[data-instrument="drums"].active { border-color: var(--accent-drums); color: var(--accent-drums); }
+
+/* Main */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px 100px;
+}
+
+/* Sections */
+.instrument-section {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.instrument-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.08em;
+}
+
+.key-hint {
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+/* Piano visual */
+.piano-visual {
+  background: #0d0d14;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 24px;
+  overflow-x: auto;
+}
+
+.piano-keys {
+  display: flex;
+  gap: 4px;
+  min-width: max-content;
+  justify-content: center;
+}
+
+.piano-key {
+  width: 54px;
+  height: 120px;
+  background: linear-gradient(180deg, #f5f5f0 0%, #e0ddd5 100%);
+  border: 1px solid #999;
+  border-radius: 0 0 6px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.1s;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+
+.piano-key .key-label {
+  font-size: 0.6rem;
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  color: #555;
+  letter-spacing: 0.05em;
+}
+
+.piano-key .note-label {
+  font-size: 0.55rem;
+  color: #888;
+  margin-top: 2px;
+}
+
+.piano-key.active,
+.piano-key:active {
+  background: linear-gradient(180deg, var(--accent-piano) 0%, #c9a840 100%);
+  transform: scaleY(0.97) translateY(2px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5), 0 0 20px var(--glow-piano);
+}
+
+.piano-key.active .key-label,
+.piano-key.active .note-label { color: #1a1a1a; }
+
+/* Guitar visual */
+.guitar-visual {
+  background: linear-gradient(135deg, #1a0e05, #2a1a08);
+  border: 1px solid #4a3020;
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.guitar-strings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guitar-string-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.string-name {
+  font-size: 0.65rem;
+  color: #c8a060;
+  width: 24px;
+  text-align: right;
+  font-weight: 700;
+}
+
+.guitar-string {
+  flex: 1;
+  height: 3px;
+  background: linear-gradient(90deg, #888, #ddd, #888);
+  border-radius: 2px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.1s;
+}
+
+.guitar-string::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+
+.guitar-string.vibrating {
+  animation: vibrate 0.3s ease-out;
+  box-shadow: 0 0 8px var(--glow-guitar), 0 0 16px var(--glow-guitar);
+  background: var(--accent-guitar);
+}
+
+@keyframes vibrate {
+  0% { transform: scaleY(1) translateY(0); }
+  20% { transform: scaleY(4) translateY(-2px); }
+  40% { transform: scaleY(2) translateY(1px); }
+  60% { transform: scaleY(3) translateY(-1px); }
+  80% { transform: scaleY(1.5) translateY(0.5px); }
+  100% { transform: scaleY(1) translateY(0); }
+}
+
+/* Pad grids */
+.pad-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.guitar-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.drums-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.pad {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.1s;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 80px;
+  justify-content: center;
+}
+
+.pad:hover {
+  border-color: var(--text-dim);
+  background: var(--surface2);
+}
+
+.pad .pad-key {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.pad .pad-name {
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+.pad .pad-note {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* Instrument-specific pad colors */
+#piano-pads .pad {
+  border-color: rgba(232,201,106,0.2);
+}
+
+#piano-pads .pad .pad-key { color: var(--accent-piano); }
+#piano-pads .pad .pad-note { color: var(--accent-piano); }
+#piano-pads .pad.active {
+  background: rgba(232,201,106,0.15);
+  border-color: var(--accent-piano);
+  box-shadow: 0 0 12px var(--glow-piano), inset 0 0 12px rgba(232,201,106,0.1);
+  transform: scale(0.97);
+}
+
+#guitar-pads .pad {
+  border-color: rgba(78,205,196,0.2);
+}
+
+#guitar-pads .pad .pad-key { color: var(--accent-guitar); }
+#guitar-pads .pad .pad-note { color: var(--accent-guitar); }
+#guitar-pads .pad.active {
+  background: rgba(78,205,196,0.15);
+  border-color: var(--accent-guitar);
+  box-shadow: 0 0 12px var(--glow-guitar), inset 0 0 12px rgba(78,205,196,0.1);
+  transform: scale(0.97);
+}
+
+#drum-pads .pad {
+  border-color: rgba(255,107,107,0.2);
+  min-height: 90px;
+}
+
+#drum-pads .pad .pad-key { color: var(--accent-drums); font-size: 1.4rem; }
+#drum-pads .pad .pad-name { color: var(--text-dim); }
+#drum-pads .pad.active {
+  background: rgba(255,107,107,0.15);
+  border-color: var(--accent-drums);
+  box-shadow: 0 0 12px var(--glow-drums), inset 0 0 12px rgba(255,107,107,0.1);
+  transform: scale(0.97);
+}
+
+/* Visualizer */
+.visualizer-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: rgba(10,10,15,0.95);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.viz-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  color: #ff6b6b;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.viz-label::before {
+  content: '●';
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.bars {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 40px;
+}
+
+.bar {
+  flex: 1;
+  background: var(--accent-guitar);
+  border-radius: 2px 2px 0 0;
+  height: 4px;
+  transition: height 0.05s ease-out;
+  min-width: 4px;
+}
+
+/* Note display popup */
+.note-display {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: rgba(10,10,15,0.9);
+  border: 2px solid var(--accent-guitar);
+  border-radius: 4px;
+  padding: 16px 32px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  z-index: 200;
+  pointer-events: none;
+  transition: transform 0.1s, opacity 0.2s;
+  opacity: 0;
+  backdrop-filter: blur(10px);
+}
+
+.note-display.show {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .pad-grid { grid-template-columns: repeat(3, 1fr); }
+  .guitar-grid { grid-template-columns: repeat(2, 1fr); }
+  .drums-grid { grid-template-columns: repeat(3, 1fr); }
+  h1 { font-size: 2.2rem; }
+  .piano-keys { gap: 2px; }
+  .piano-key { width: 38px; }
+}

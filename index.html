@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎵 Music Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+
+    <header>
+      <div class="title-wrap">
+        <span class="logo">♩</span>
+        <h1>MUSIC STUDIO</h1>
+        <span class="logo">♪</span>
+      </div>
+      <p class="subtitle">QWERTY KEYBOARD INSTRUMENT SIMULATOR</p>
+    </header>
+
+    <div class="instrument-nav">
+      <button class="nav-btn active" data-instrument="piano">🎹 PIANO</button>
+      <button class="nav-btn" data-instrument="guitar">🎸 GUITAR</button>
+      <button class="nav-btn" data-instrument="drums">🥁 DRUMS</button>
+    </div>
+
+    <main>
+      <!-- PIANO SECTION -->
+      <section class="instrument-section active" id="piano-section">
+        <div class="section-header">
+          <h2>🎹 PIANO</h2>
+          <span class="key-hint">Keys: Q W E R T Y U I O P</span>
+        </div>
+        <div class="piano-visual">
+          <div class="piano-keys" id="piano-keys"></div>
+        </div>
+        <div class="pad-grid" id="piano-pads"></div>
+      </section>
+
+      <!-- GUITAR SECTION -->
+      <section class="instrument-section" id="guitar-section">
+        <div class="section-header">
+          <h2>🎸 GUITAR</h2>
+          <span class="key-hint">Keys: A S D F G H J K L</span>
+        </div>
+        <div class="guitar-visual">
+          <div class="guitar-strings" id="guitar-strings"></div>
+        </div>
+        <div class="pad-grid guitar-grid" id="guitar-pads"></div>
+      </section>
+
+      <!-- DRUMS SECTION -->
+      <section class="instrument-section" id="drums-section">
+        <div class="section-header">
+          <h2>🥁 DRUMS</h2>
+          <span class="key-hint">Keys: Z X C V B N M</span>
+        </div>
+        <div class="pad-grid drums-grid" id="drum-pads"></div>
+      </section>
+    </main>
+
+    <div class="visualizer-bar" id="visualizer">
+      <div class="viz-label">LIVE</div>
+      <div class="bars" id="bars"></div>
+    </div>
+
+    <div class="note-display" id="note-display"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
